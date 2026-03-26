@@ -1,0 +1,452 @@
+
+
+:root {
+    --Lgrn-color: #7cf03d;
+    --white-color: #fefae0;
+    --grn-color: #283618;
+    --black-color: black;
+    --gray-color: #edede9;
+}
+
+  
+
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gill Sans', 'Gill Sans MT';
+}
+
+
+
+
+
+
+.home .div {
+    display: flex;
+}
+
+
+
+
+
+/* HEADER  */
+
+a {
+   color: var(--white-color);
+   text-decoration: none;
+}
+
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    visibility: hidden;
+    opacity: 0;
+    animation: show-content 1.5s linear 1.2s 1 forwards;
+}
+@keyframes show-content {
+    100%{
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+.navbar .logo {
+    font-size: 40px; 
+    font-weight: 800;
+}
+
+  
+
+.navbar ul {
+    display: flex;
+}
+
+
+
+.navbar ul li {
+    list-style: none;
+    margin-left: 30px;
+}
+
+
+.navbar ul li a {
+    font-size: 20px;
+    font-weight: 600;
+    padding: 4px;
+    transition: .5s;
+}
+
+.navbar ul li:hover a,
+.navbar ul li.active a {
+    color: var(--Lgrn-color);
+}
+
+
+
+
+/* BODY  */
+
+
+
+body
+.home {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    height: 100vh;
+    padding: 60px 8% 0%;
+    color: var(--white-color);
+    visibility: hidden;
+    opacity: 0;
+    animation: show-content 1.5s linear 1.6s 1 forwards;
+}
+
+
+.home .homeo h1 {
+    font-size: 55px;
+}
+
+
+.home .homeo h2 {
+    display: inline-block;
+    font-size: 32px;
+    margin-top: -5px;
+}
+
+.home h2 span {
+    position: relative;
+    display: inline-block;
+    color: transparent;
+    -webkit-text-stroke:.7px var(--Lgrn-color);
+    animation: display-text 16s linear infinite;
+    animation-delay: calc(-4s * var(--i));
+}
+@keyframes display-text {
+    25%,
+    100% {
+        display: none;
+    }
+}
+
+.home h2 span::before {
+    content: attr(data-text);
+    position: absolute;
+    width: 0;
+    border-right: 2px solid #7cf03d;
+    color: #7cf03d;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: fill-text 4s linear infinite;
+}
+@keyframes fill-text {
+    0%, 100% {
+        width: 0;
+    }
+    70%, 90% {
+        width: 100%;
+    }
+}
+
+
+
+.home .homeo p {
+    margin: 10px 0 25px;
+    font-size: 16px;
+}
+
+
+.home .div .homeo .btn {
+    padding: 12px 0px;
+    display: flex;
+}
+
+
+.home .div .homeo .btn .bttn {
+    font-size: 20px;
+    font-weight: 800;
+    padding: 5px;
+    box-shadow: none;
+    color: var(--grn-color);
+    background-color: var(--Lgrn-color);
+    border: 1px solid var(--grn-color);
+    border-radius: 10px;
+    box-shadow: #7cf03d;
+    display: flex;
+    align-items: center;
+    transition: .5s;
+}
+.home .div .homeo .btn .bttn:hover {
+    color: var(--white-color);
+    border: 1px solid ;
+    background-color: transparent;
+}
+ 
+
+.home .div .homeo .btn .social-media-handle {
+    padding: 0;
+    margin: 10px 20px;
+    /* display: flex; */
+}
+
+.home .div .homeo .btn .social-media-handle a {
+    padding: 10px;
+    margin-left: 8px;
+    border-radius: 50%;
+    font-size: 18px;
+    border: 1.5px solid var(--white-color);
+    color: var(--white-color);
+    transition: .5s;
+}
+.home .div .homeo .btn .social-media-handle a:hover{
+    color: var(--grn-color);
+    background: var(--Lgrn-color);
+    border: 1.5px solid var(--Lgrn-color);
+}
+
+
+.home-img .img-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 320px;
+    width: 320px;
+    border-radius: 50%;
+    padding: 5px;
+    overflow: hidden;
+}
+
+.home-img .img-box::before,
+.home-img .img-box::after {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: conic-gradient(transparent, transparent, transparent, #7cf03d);
+    transform: rotate(0deg);
+    animation: rotate-border 10s linear infinite;
+}
+.home-img .img-box::after {
+    animation-delay: -5s;
+}
+@keyframes rotate-border {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+.home-img .img-box .img-item {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: var(--grn-color); 
+    border: .1px solid var(--grn-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.home-img .img-box .img-item img {
+    position: absolute;
+    top: 20px;
+    display: block;
+    width: 85%;
+    object-fit: cover; 
+}
+
+.bar-animation {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    z-index: -2;
+}
+
+.bar-animation .bar {
+    height: 100%;
+    width: 100%;
+    background: var(--grn-color);
+    transform: translateY(-100%);
+    animation: bars .5s ease-in-out forwards;
+    animation-delay: calc(.1s * var(--i));
+}
+@keyframes bars {
+    100% {
+        transform: translateY(0%);
+        /* transform: rotate(5deg); */
+    }
+}
+
+
+
+
+
+/* .p{
+    /* justify-content: flex-end; 
+    height: 320px;
+    width: 320px;
+    align-self: center;
+}
+
+.p .pic{
+    height: 320px;
+    width: 320px;
+    border-radius: 50%;
+    background-image: url(image.png);
+    background-size: cover;
+    border-top: 15px solid var(--Lgrn-color);
+    border-bottom: 15px solid var(--Lgrn-color);
+    animation: SpinAnimation 2s linear 0s infinite normal;
+    align-self: center;
+}
+@keyframes SpinAnimation {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pict{
+    display: flex;
+    position: relative;
+    align-self: center;
+    background-color: transparent;
+    background-image: url(image.png);
+    background-size: cover; 
+    height: 280px;
+    width: 280px;
+    border-radius: 50%;
+    margin-right: 200px; 
+}*/
+
+
+@media screen and (max-width: 768px) {
+
+    /* ====== HEADER ====== */
+
+    .navbar {
+        padding: 15px 5%;
+        flex-direction: row;
+        align-items: flex;
+    } 
+
+    .navbar .logo {
+        font-size: 22px;
+        margin-right: 30px;
+    }
+
+    .navbar ul {
+        flex-direction: row;
+        margin-left: 19px;
+        width: 80%;
+    }
+
+    .navbar ul li {
+        margin: 15px 0;
+        margin-left: 9px;
+        margin-right: -2px;
+    }
+
+    .navbar ul li a {
+        padding: 4px;
+        font-size: 14px;
+    }
+
+
+    /* ====== PICTURE (Image Box) ====== */
+
+    .home-img .img-box {
+        
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 10px auto;
+        margin-top: 70px;
+    }
+
+    .home-img .img-box .img-item img {
+        width: 85%;
+        top: 10px;
+    }
+
+    /* ====== HOME SECTION (Flex to Column) ====== */
+
+    .home {
+        flex-direction: column;
+        align-items: center;
+        padding: 80px 5% 20px;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .home .div {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* ====== HEADINGS ====== */
+
+    .home .homeo h1 {
+        font-size: 36px;
+    }
+
+    .home .homeo h2 {
+        font-size: 26px;
+        margin-top: 5px;
+    }
+
+    .home h2 span {
+        -webkit-text-stroke: 0.6px var(--Lgrn-color);
+    }
+
+    /* ====== PARAGRAPH ====== */
+
+    .home .homeo p {
+        font-size: 14px;
+        margin: 10px 0;
+        padding: 0 10px;
+    }
+
+    /* ====== BUTTON + SOCIAL MEDIA ANCHORS ====== */
+
+    .home .div .homeo .btn {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 20px 0;
+    }
+
+    .home .div .homeo .btn .bttn {
+        font-size: 16px;
+        padding: 8px 25px;
+    }
+
+    .home .div .homeo .btn .social-media-handle {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0;
+    }
+
+    .home .div .homeo .btn .social-media-handle a {
+        font-size: 16px;
+        padding: 8px;
+        margin: 0;
+    }
+}
